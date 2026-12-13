@@ -7,7 +7,7 @@ The auxiliary components are used during training; inference uses the original
 segmentation network.
 
 This edition provides **training and four-domain evaluation of the complete
-DiRaGS model**, plus **PDC cross-backbone experiments on PraNet and MRANet**.
+DiRaGS model**, plus **PDC cross-backbone experiments on PraNet, MRANet and Polyp-PVT**.
 The full-model experiment ID `D_pdc_gcs` is retained for checkpoint compatibility.
 
 ![DiRaGS training framework](assets/framework.png)
@@ -103,7 +103,7 @@ used source data.
 
 ## PDC cross-backbone experiments
 
-The two cross-backbone groups compare each backbone's baseline and PDC paired
+The three cross-backbone groups compare each backbone's baseline and PDC paired
 training. They use the shared PDC implementation without DST/GCS. Initialization,
 input preprocessing, losses and training budgets retain their formal settings.
 
@@ -111,6 +111,7 @@ input preprocessing, losses and training budgets retain their formal settings.
 |---|---|---|---|
 | PraNet (`backbone_1`) | `configs/cross_backbone/backbone_1_*_seed42.json` | `scripts/train_backbone_1.py` | `scripts/evaluate_backbone_1.py` |
 | MRANet (`backbone_2`) | `configs/cross_backbone/backbone_2_*_seed42.json` | `scripts/train_backbone_2.py` | `scripts/evaluate_backbone_2.py` |
+| [Polyp-PVT](docs/polyp_pvt.md) (`backbone_3`) | `configs/cross_backbone/backbone_3_*_seed42.json` | `scripts/train_backbone_3.py` | `scripts/evaluate_backbone_3.py` |
 
 Use the baseline and PDC configuration separately. Complete commands,
 initialization downloads, preprocessing and archived results are in
@@ -121,7 +122,7 @@ initialization downloads, preprocessing and archived results are in
 ```text
 train.py / evaluate_ood.py     Complete DiRaGS workflow
 configs/dirags_seed42.json     Full-model scientific configuration
-configs/cross_backbone/        Two backbone baseline/PDC pairs
+configs/cross_backbone/        Three backbone baseline/PDC pairs
 src/dirags/methods/            PDC, DST and GCS
 src/dirags/training/           Full-model training and checkpoint helpers
 src/dirags/cross_backbone/     PDC transfer training and inference
@@ -135,7 +136,8 @@ assets/                       Framework figure
 
 ## Sources and weights
 
-The main backbone is BAMPolyp. `backbone_1` is PraNet and `backbone_2` is MRANet.
+The main backbone is BAMPolyp. `backbone_1` is PraNet, `backbone_2` is MRANet
+and `backbone_3` is Polyp-PVT.
 Obtain their pinned model/component-loss sources, datasets and initialization
 weights separately using the linked guides. Selected paper checkpoints are
 not distributed in this package; train the desired configuration before

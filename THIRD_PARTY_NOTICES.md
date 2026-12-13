@@ -2,7 +2,7 @@
 
 This edition contains complete DiRaGS training and evaluation, and the study's
 PDC cross-backbone adapters, configurations and data/evaluation protocols. It does not bundle
-BAMPolyp, PraNet/Res2Net, MRANet/PVT or their component-loss implementations.
+BAMPolyp, PraNet/Res2Net, MRANet/PVT, Polyp-PVT or their component-loss implementations.
 Those sources and pretrained weights are obtained separately from their authors.
 
 Source-loading interfaces are in `src/dirags/integrations/`. They check pinned
@@ -87,3 +87,12 @@ hashes and feature-tap locations required to connect those implementations.
 defines current generic export labels. These are readable metadata, not
 embedded model code. Original checkpoint parameter names are not rewritten.
 Naming changes do not change source attribution or the upstream terms above.
+
+## Polyp-PVT
+
+[Polyp-PVT](https://github.com/DengPingFan/Polyp-PVT) at
+`cd71fbf9fcd8c32cc0f33699f4e0186073c64dc4` supplies the PVTv2-B2 encoder,
+segmentation network and structure loss. Obtain the checkout and ImageNet
+weights separately under their authors' terms. The [adapter](docs/polyp_pvt.md)
+uses the shared split and PDC implementation, source-validation selection,
+initial-LR-based decay and fixed-threshold two-head inference.

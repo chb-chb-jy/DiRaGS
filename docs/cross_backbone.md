@@ -1,12 +1,14 @@
 # PDC cross-backbone experiments
 
-This group evaluates PDC paired-view training on BackboneOne and BackboneTwo, separately
+This group evaluates PDC paired-view training on three backbones, separately
 from the complete DiRaGS training workflow. DST and GCS are disabled. The first sections
 describe BackboneOne; BackboneTwo's input, loss and optimization differences are below.
 
 Obtain and configure the separately distributed backbone sources first;
 see [external backbone setup](external_backbones.md). Network and component
 loss definitions are loaded from those external locations at runtime.
+
+For **Polyp-PVT (BackboneThree)**, see the [seed42 training and evaluation guide](polyp_pvt.md).
 
 ## Files
 

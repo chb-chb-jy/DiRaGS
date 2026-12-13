@@ -108,5 +108,18 @@
       "DiceBCELoss"
     ],
     "loss_factory": "DiceBCELoss"
+  },
+  "backbone_3": {
+    "repository": "https://github.com/DengPingFan/Polyp-PVT",
+    "commit": "cd71fbf9fcd8c32cc0f33699f4e0186073c64dc4",
+    "model_file": "lib/pvt.py",
+    "encoder_file": "lib/pvtv2.py",
+    "loss_file": "Train.py",
+    "model_factory": "PolypPVT",
+    "encoder_factory": "pvt_v2_b2",
+    "loss_factory": "structure_loss",
+    "model_sha256": "dcffbc2ebb76f2acb03c1d85e8335ad5ee690135b231f86de9193036e0cd201a",
+    "encoder_sha256": "bad9a96bca9841679b5f7a5a97bf9bbc4239611fb4be6d0ba0783f64e4f9dc8c",
+    "loss_sha256": "239fa5def119881193a830cac2430d9d9d87059f27cc1b58f0907b7eb42d9f70"
   }
 }

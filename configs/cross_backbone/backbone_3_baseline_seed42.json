@@ -1,0 +1,52 @@
+{
+  "protocol": "polyp-pvt-seed42",
+  "candidate": "Polyp-PVT",
+  "source_dataset": "Kvasir-SEG",
+  "training_seed": 42,
+  "split_seed": 42,
+  "image_size": 256,
+  "physical_batch_size": 4,
+  "epochs": 300,
+  "num_workers": 4,
+  "basic_preprocessing": "frozen_bampolyp_v1_imagenet_binary_mask",
+  "training_sizes": [
+    192,
+    256,
+    320
+  ],
+  "optimizer_steps_per_minibatch": 3,
+  "loss": "locked_official_structure_loss_legacy_reduce_two_outputs_sum",
+  "optimizer": {
+    "name": "AdamW",
+    "learning_rate": 0.0001,
+    "weight_decay": 0.0001,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "epsilon": 1e-08
+  },
+  "scheduler": {
+    "name": "initial_lr_based_step_decay",
+    "decay_rate": 0.1,
+    "decay_epoch": 200,
+    "apply_at": "epoch_start",
+    "epoch_numbering": "one_based",
+    "formula": "initial_lr * decay_rate ** (epoch // decay_epoch)"
+  },
+  "gradient_clip": {
+    "name": "official_elementwise_clamp",
+    "margin": 0.5
+  },
+  "selection_metric": "kvasir_source_val_iou",
+  "selection_mode": "max",
+  "inference_output": "P1_plus_P2",
+  "inference_threshold": 0.5,
+  "inference_minmax_normalization": false,
+  "latest_checkpoint_every_epochs": 1,
+  "early_stopping": false,
+  "automatic_mixed_precision": false,
+  "ood_during_training": false,
+  "pretrained": "pvt_v2_b2.pth",
+  "mode": "baseline"
+}

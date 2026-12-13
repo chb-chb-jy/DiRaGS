@@ -1,7 +1,7 @@
 # Separately obtained backbone sources
 
 This repository contains the study's methods and reproduction adapters. It
-does not contain the BAMPolyp, PraNet/Res2Net or MRANet/PVT implementations or
+does not contain the BAMPolyp, PraNet/Res2Net, MRANet/PVT or Polyp-PVT implementations or
 their component-loss implementations. Obtain those sources from their authors,
 following their applicable terms, and keep them outside this repository.
 Dependencies, datasets and initialization weights are installed separately too.
@@ -72,6 +72,11 @@ formal trainer before decoder initialization.
 Install `requirements/backbone_2.txt` for these experiments. Full commands and
 preprocessing details are in [cross-backbone experiments](cross_backbone.md).
 
+## Polyp-PVT
+
+See [Polyp-PVT setup and commands](polyp_pvt.md) for the pinned source, ImageNet
+initialization and external definition check.
+
 ## Windows PowerShell
 
 Set the same locations using environment variables in the current terminal:
@@ -80,6 +85,7 @@ Set the same locations using environment variables in the current terminal:
 $env:DIRAGS_MAIN_SOURCE = 'C:\upstream\BAMPolyp\bampolyp.py'
 $env:DIRAGS_BACKBONE_1_ROOT = 'C:\upstream\PraNet'
 $env:DIRAGS_BACKBONE_2_SOURCE_DIR = 'C:\upstream\MRANet\codes'
+$env:DIRAGS_BACKBONE_3_ROOT = 'C:\upstream\Polyp-PVT'
 python scripts/check_external_backbones.py --backbone main
 ```
 

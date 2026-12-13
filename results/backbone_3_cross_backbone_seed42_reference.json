@@ -1,0 +1,15 @@
+{
+  "backbone": "Polyp-PVT",
+  "training_seed": 42,
+  "split_seed": 42,
+  "units": "percent",
+  "aggregation": "Equal mean of the four positive-frame domain means",
+  "baseline": {
+    "macro_dice": 75.8391,
+    "macro_iou": 68.2274
+  },
+  "pdc": {
+    "macro_dice": 76.4194,
+    "macro_iou": 67.961
+  }
+}
