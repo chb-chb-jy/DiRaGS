@@ -92,8 +92,7 @@ The standard evaluator retains its original negative-frame statistics.
 Read `aggregate.target_mean.dice` and `aggregate.target_mean.iou` from OOD4
 `metrics.json` and multiply by 100. 
 
-Compare the four-domain evaluation results with the DiRaGS row in Table 2 of the paper.
-
+Compare the four-domain evaluation results with the corresponding DiRaGS results reported in the paper.
 Unrounded reference values and checkpoint identities are in
 [`results/dirags_seed42_reference.json`](results/dirags_seed42_reference.json).
 New training runs can vary across hardware/software environments. During
